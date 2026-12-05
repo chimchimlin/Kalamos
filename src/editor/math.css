@@ -70,9 +70,9 @@
 
 .k-math-error {
   display: inline-block;
-  color: var(--k-link);
-  background-color: color-mix(in srgb, var(--k-link) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--k-link) 45%, transparent);
+  color: var(--k-danger);
+  background-color: color-mix(in srgb, var(--k-danger) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--k-danger) 45%, transparent);
   border-radius: 4px;
   padding: 2px 8px;
   font-family: var(--k-font-mono);

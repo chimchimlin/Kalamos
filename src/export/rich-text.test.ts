@@ -162,7 +162,7 @@ describe("#144 buildRichTextHtml conversion", () => {
       /<pre style="[^"]*monospace[^"]*white-space:pre-wrap[^"]*"><code style="[^"]*white-space:pre-wrap[^"]*">/,
     );
     expect(html).toContain(
-      '<span style="color:#a4552f;font-weight:600;">const</span>',
+      '<span style="color:#cf222e;font-weight:600;">const</span>',
     );
     expect(html).toContain("&lt;b&gt;hi&lt;/b&gt;");
     expect(html).toContain("\n  ");

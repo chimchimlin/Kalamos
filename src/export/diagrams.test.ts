@@ -165,7 +165,7 @@ describe("#37 diagrams in the export HTML", () => {
     };
     expect(config.darkMode).toBe(false);
     expect(config.themeVariables.background).toBe("#ffffff");
-    expect(config.themeVariables.primaryTextColor).toBe("#2b2622");
+    expect(config.themeVariables.primaryTextColor).toBe("#333333");
     expect(config.securityLevel).toBe("strict");
     expect(config.htmlLabels).toBe(false);
     expect(PRINT_DIAGRAM_THEME.dark).toBe(false);

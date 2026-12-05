@@ -20,12 +20,12 @@ import { t } from "../i18n";
 export const PRINT_DIAGRAM_THEME = diagramThemeFromColors(
   {
     bg: "#ffffff",
-    surface: "#f7f3ea",
-    text: "#2b2622",
-    textMuted: "#6e6355",
-    accent: "#5e7a4a",
-    link: "#a4552f",
-    divider: "#d9cdb3",
+    surface: "#f6f8fa",
+    text: "#333333",
+    textMuted: "#636c76",
+    accent: "#4183c4",
+    link: "#3572b0",
+    divider: "#e1e4e8",
   },
   // System fonts exist in both the app WebView (where Mermaid measures text)
   // and the export WebView (where it is drawn), so labels fit their boxes.

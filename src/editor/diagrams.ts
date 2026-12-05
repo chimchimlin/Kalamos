@@ -136,13 +136,13 @@ export interface DiagramTheme {
 }
 
 const PAPYROS_FALLBACK: DiagramTheme["colors"] = {
-  bg: "#F5EFE0",
-  surface: "#EDE4CF",
-  text: "#2B2622",
-  textMuted: "#6E6355",
-  accent: "#5E7A4A",
-  link: "#A4552F",
-  divider: "#D9CDB3",
+  bg: "#FFFFFF",
+  surface: "#F6F8FA",
+  text: "#333333",
+  textMuted: "#636C76",
+  accent: "#4183C4",
+  link: "#3572B0",
+  divider: "#E1E4E8",
 };
 
 function parseColor(value: string): [number, number, number] | null {
@@ -679,7 +679,6 @@ export const diagramThemePlugin = ViewPlugin.fromClass(
           attributeFilter: [
             "data-theme",
             "data-custom-theme",
-            "data-system-dark-theme",
             "class",
             "style",
           ],

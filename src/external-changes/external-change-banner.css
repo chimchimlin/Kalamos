@@ -1,5 +1,5 @@
 /* #145: non-blocking external change / missing file banner.
-   Styled strictly with Kalamos theme tokens (Papyros / Melan / Nyx / custom). */
+   Styled strictly with Kalamos theme tokens (Papyros / Melan / custom). */
 
 .k-external-banner {
   display: none;
@@ -9,16 +9,16 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   padding: 9px 16px;
-  border-bottom: 1px solid var(--k-divider, #d9cdb3);
-  background-color: var(--k-surface, #ede4cf);
+  border-bottom: 1px solid var(--k-divider, #e1e4e8);
+  background-color: var(--k-surface, #f6f8fa);
   /* biome-ignore lint/suspicious/noDuplicateProperties: fallback for WebKit without color-mix */
   background-color: color-mix(
     in srgb,
-    var(--k-link, #a4552f) 10%,
-    var(--k-surface, #ede4cf)
+    var(--k-link, #3572b0) 10%,
+    var(--k-surface, #f6f8fa)
   );
-  box-shadow: inset 3px 0 0 var(--k-link, #a4552f);
-  color: var(--k-text, #2b2622);
+  box-shadow: inset 3px 0 0 var(--k-link, #3572b0);
+  color: var(--k-text, #333333);
   font-family: var(--k-font-ui, Inter, "Noto Sans TC", sans-serif);
   font-size: 13px;
   line-height: 1.45;
@@ -30,7 +30,7 @@
 }
 
 .k-external-banner[data-kind="missing"] {
-  box-shadow: inset 3px 0 0 var(--k-danger, var(--k-link, #a4552f));
+  box-shadow: inset 3px 0 0 var(--k-danger, var(--k-link, #3572b0));
 }
 
 /* When the tab bar is hidden (single tab), leave room for the fixed top-right theme button. */
@@ -67,11 +67,11 @@
 
 .k-external-banner-icon {
   flex-shrink: 0;
-  color: var(--k-link, #a4552f);
+  color: var(--k-link, #3572b0);
 }
 
 .k-external-banner[data-kind="missing"] .k-external-banner-icon {
-  color: var(--k-danger, var(--k-link, #a4552f));
+  color: var(--k-danger, var(--k-link, #3572b0));
 }
 
 .k-external-banner-message {
@@ -89,10 +89,10 @@
 
 .k-external-banner-btn {
   padding: 5px 12px;
-  border: 1px solid var(--k-divider, #d9cdb3);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 6px;
-  background-color: var(--k-bg, #f5efe0);
-  color: var(--k-text, #2b2622);
+  background-color: var(--k-bg, #ffffff);
+  color: var(--k-text, #333333);
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 500;
@@ -106,7 +106,7 @@
 }
 
 .k-external-banner-btn:hover:not(:disabled) {
-  border-color: var(--k-accent, #5e7a4a);
+  border-color: var(--k-accent, #4183c4);
 }
 
 .k-external-banner-btn:disabled {
@@ -115,9 +115,9 @@
 }
 
 .k-external-banner-btn-primary {
-  border-color: var(--k-accent, #5e7a4a);
-  background-color: var(--k-accent, #5e7a4a);
-  color: var(--k-accent-text, var(--k-bg, #f5efe0));
+  border-color: var(--k-accent, #4183c4);
+  background-color: var(--k-accent, #4183c4);
+  color: var(--k-accent-text, var(--k-bg, #ffffff));
 }
 
 .k-external-banner-btn-primary:hover:not(:disabled) {
@@ -126,6 +126,6 @@
 
 .k-external-banner-btn:focus-visible {
   outline: 2px solid
-    color-mix(in srgb, var(--k-accent, #5e7a4a) 60%, transparent);
+    color-mix(in srgb, var(--k-accent, #4183c4) 60%, transparent);
   outline-offset: 1px;
 }

@@ -396,8 +396,6 @@ for (const platform of ["macos", "windows"] as const) {
       );
       await page.keyboard.press(themeCombo);
       await expect(page.locator("html")).toHaveAttribute("data-theme", "melan");
-      await page.keyboard.press(themeCombo);
-      await expect(page.locator("html")).toHaveAttribute("data-theme", "nyx");
 
       // Open keyboard shortcuts cheatsheet and verify both updated shortcuts.
       const cheatsheetCombo =

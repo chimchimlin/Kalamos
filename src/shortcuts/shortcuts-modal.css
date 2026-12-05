@@ -1,4 +1,4 @@
-/* #147 Keyboard shortcuts cheatsheet overlay — styled via theme tokens for Papyros, Melan, Nyx & custom themes. */
+/* #147 Keyboard shortcuts cheatsheet overlay — styled via theme tokens for Papyros, Melan & custom themes. */
 
 .k-sc-backdrop {
   position: fixed;
@@ -16,9 +16,9 @@
   max-height: min(640px, 84vh);
   display: flex;
   flex-direction: column;
-  background-color: var(--k-bg, #f5efe0);
-  color: var(--k-text, #2b2622);
-  border: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-bg, #ffffff);
+  color: var(--k-text, #333333);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 12px;
   box-shadow:
     0 18px 44px rgba(0, 0, 0, 0.24),
@@ -59,7 +59,7 @@
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--k-text, #2b2622);
+  color: var(--k-text, #333333);
 }
 
 .k-sc-close {
@@ -73,7 +73,7 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   cursor: pointer;
   transition:
     background-color var(--k-transition-fast, 150ms ease-out),
@@ -81,14 +81,14 @@
 }
 
 .k-sc-close:hover {
-  background-color: color-mix(in srgb, var(--k-text, #2b2622) 10%, transparent);
-  color: var(--k-text, #2b2622);
+  background-color: color-mix(in srgb, var(--k-text, #333333) 10%, transparent);
+  color: var(--k-text, #333333);
 }
 
 .k-sc-close:focus-visible,
 .k-sc-clear:focus-visible {
   outline: 2px solid
-    color-mix(in srgb, var(--k-accent, #5e7a4a) 60%, transparent);
+    color-mix(in srgb, var(--k-accent, #4183c4) 60%, transparent);
   outline-offset: 1px;
 }
 
@@ -97,15 +97,15 @@
   align-items: center;
   gap: 10px;
   padding: 9px 14px 9px 18px;
-  background-color: var(--k-surface, #ede4cf);
+  background-color: var(--k-surface, #f6f8fa);
   border-top: 1px solid
-    color-mix(in srgb, var(--k-divider, #d9cdb3) 70%, transparent);
-  border-bottom: 1px solid var(--k-divider, #d9cdb3);
+    color-mix(in srgb, var(--k-divider, #e1e4e8) 70%, transparent);
+  border-bottom: 1px solid var(--k-divider, #e1e4e8);
 }
 
 .k-sc-search-icon {
   flex: none;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-sc-input {
@@ -114,7 +114,7 @@
   border: none;
   outline: none;
   background: transparent;
-  color: var(--k-text, #2b2622);
+  color: var(--k-text, #333333);
   font-family: inherit;
   font-size: 13.5px;
   line-height: 1.4;
@@ -122,7 +122,7 @@
 }
 
 .k-sc-input::placeholder {
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-sc-clear {
@@ -136,7 +136,7 @@
   border: none;
   border-radius: 5px;
   background: transparent;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   cursor: pointer;
   transition:
     background-color var(--k-transition-fast, 150ms ease-out),
@@ -148,8 +148,8 @@
 }
 
 .k-sc-clear:hover {
-  background-color: color-mix(in srgb, var(--k-text, #2b2622) 10%, transparent);
-  color: var(--k-text, #2b2622);
+  background-color: color-mix(in srgb, var(--k-text, #333333) 10%, transparent);
+  color: var(--k-text, #333333);
 }
 
 .k-sc-body {
@@ -182,9 +182,9 @@
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--k-accent, #5e7a4a);
+  color: var(--k-accent, #4183c4);
   border-bottom: 1px solid
-    color-mix(in srgb, var(--k-divider, #d9cdb3) 65%, transparent);
+    color-mix(in srgb, var(--k-divider, #e1e4e8) 65%, transparent);
 }
 
 .k-sc-list {
@@ -206,14 +206,14 @@
 .k-sc-row:hover {
   background-color: color-mix(
     in srgb,
-    var(--k-divider, #d9cdb3) 35%,
+    var(--k-divider, #e1e4e8) 35%,
     transparent
   );
 }
 
 .k-sc-label {
   min-width: 0;
-  color: var(--k-text, #2b2622);
+  color: var(--k-text, #333333);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -223,11 +223,11 @@
   flex: none;
   padding: 2px 7px;
   border-radius: 5px;
-  border: 1px solid var(--k-divider, #d9cdb3);
-  background-color: var(--k-surface, #ede4cf);
+  border: 1px solid var(--k-divider, #e1e4e8);
+  background-color: var(--k-surface, #f6f8fa);
   box-shadow: inset 0 -1px 0
-    color-mix(in srgb, var(--k-divider, #d9cdb3) 80%, transparent);
-  color: var(--k-text, #2b2622);
+    color-mix(in srgb, var(--k-divider, #e1e4e8) 80%, transparent);
+  color: var(--k-text, #333333);
   font-family: var(--k-font-mono, monospace);
   font-size: 11.5px;
   line-height: 1.35;
@@ -238,7 +238,7 @@
   padding: 36px 16px;
   text-align: center;
   font-size: 13px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-sc-footer {
@@ -248,10 +248,10 @@
   gap: 12px;
   padding: 7px 18px;
   border-top: 1px solid
-    color-mix(in srgb, var(--k-divider, #d9cdb3) 75%, transparent);
-  background-color: var(--k-surface, #ede4cf);
+    color-mix(in srgb, var(--k-divider, #e1e4e8) 75%, transparent);
+  background-color: var(--k-surface, #f6f8fa);
   font-size: 11.5px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   user-select: none;
 }
 

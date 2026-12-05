@@ -16,9 +16,9 @@
   max-height: 76vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--k-bg, #f5efe0);
-  color: var(--k-text, #2b2622);
-  border: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-bg, #ffffff);
+  color: var(--k-text, #333333);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
   font-family: var(--k-font-ui, Inter, "Noto Sans TC", sans-serif);
@@ -40,7 +40,7 @@
 .k-update-subtitle {
   margin: 4px 0 0;
   font-size: 12px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-update-body {
@@ -62,7 +62,7 @@
 .k-update-error-details {
   margin-top: 10px;
   font-size: 12px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-update-error-summary {
@@ -72,12 +72,12 @@
 }
 
 .k-update-error-summary:hover {
-  color: var(--k-text, #2b2622);
+  color: var(--k-text, #333333);
 }
 
 .k-update-error-summary:focus-visible {
   outline: 2px solid
-    color-mix(in srgb, var(--k-accent, #5e7a4a) 60%, transparent);
+    color-mix(in srgb, var(--k-accent, #4183c4) 60%, transparent);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -87,10 +87,10 @@
   padding: 8px 10px;
   max-height: 140px;
   overflow: auto;
-  border: 1px solid var(--k-divider, #d9cdb3);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 6px;
-  background-color: var(--k-surface, #ede4cf);
-  color: var(--k-text, #2b2622);
+  background-color: var(--k-surface, #f6f8fa);
+  color: var(--k-text, #333333);
   font-family: var(--k-font-mono, monospace);
   font-size: 11.5px;
   line-height: 1.45;
@@ -103,16 +103,16 @@
   margin: 10px 0 6px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-update-notes {
   max-height: 240px;
   overflow-y: auto;
   padding: 10px 12px;
-  border: 1px solid var(--k-divider, #d9cdb3);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 8px;
-  background-color: var(--k-surface, #ede4cf);
+  background-color: var(--k-surface, #f6f8fa);
   font-size: 12.5px;
   line-height: 1.55;
 }
@@ -153,7 +153,7 @@
   border-radius: 4px;
   background-color: color-mix(
     in srgb,
-    var(--k-divider, #d9cdb3) 45%,
+    var(--k-divider, #e1e4e8) 45%,
     transparent
   );
   font-family: var(--k-font-mono, monospace);
@@ -161,7 +161,7 @@
 }
 
 .k-update-notes-empty {
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-update-progress-wrap {
@@ -174,7 +174,7 @@
 .k-update-progress {
   width: 100%;
   height: 8px;
-  accent-color: var(--k-accent, #5e7a4a);
+  accent-color: var(--k-accent, #4183c4);
 }
 
 .k-update-actions {
@@ -183,14 +183,14 @@
   gap: 8px;
   padding: 12px 20px 16px;
   border-top: 1px solid
-    color-mix(in srgb, var(--k-divider, #d9cdb3) 60%, transparent);
+    color-mix(in srgb, var(--k-divider, #e1e4e8) 60%, transparent);
 }
 
 .k-update-button {
   padding: 6px 14px;
-  border: 1px solid var(--k-divider, #d9cdb3);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 6px;
-  background-color: var(--k-surface, #ede4cf);
+  background-color: var(--k-surface, #f6f8fa);
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -198,7 +198,7 @@
 }
 
 .k-update-button:hover:not(:disabled) {
-  border-color: var(--k-accent, #5e7a4a);
+  border-color: var(--k-accent, #4183c4);
 }
 
 .k-update-button:disabled {
@@ -207,8 +207,8 @@
 }
 
 .k-update-button-primary {
-  border-color: var(--k-accent, #5e7a4a);
-  background-color: var(--k-accent, #5e7a4a);
+  border-color: var(--k-accent, #4183c4);
+  background-color: var(--k-accent, #4183c4);
   color: var(--k-accent-text, #ffffff);
 }
 
@@ -218,6 +218,6 @@
 
 .k-update-button:focus-visible {
   outline: 2px solid
-    color-mix(in srgb, var(--k-accent, #5e7a4a) 60%, transparent);
+    color-mix(in srgb, var(--k-accent, #4183c4) 60%, transparent);
   outline-offset: 1px;
 }

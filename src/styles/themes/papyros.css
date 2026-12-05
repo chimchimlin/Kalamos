@@ -1,6 +1,6 @@
 /**
- * Kalamos Built-in Theme: Papyros (πάπυρος — 莎草紙，淺色)
- * Color palette defined strictly per PRD §12.3.
+ * Kalamos Built-in Theme: Papyros (πάπυρος — 淺色)
+ * Neutral white paper with blue links (PRD §12.3).
  */
 
 :root,
@@ -9,16 +9,18 @@
   color-scheme: light;
 
   /* PRD §12.3 Palette */
-  --k-bg: #f5efe0;
-  --k-surface: #ede4cf;
-  --k-text: #2b2622;
-  --k-text-muted: #6e6355;
-  --k-accent: #5e7a4a;
-  --k-link: #a4552f;
-  --k-divider: #d9cdb3;
+  --k-bg: #ffffff;
+  --k-surface: #f6f8fa;
+  --k-text: #333333;
+  --k-text-muted: #636c76;
+  --k-accent: #4183c4;
+  --k-link: #3572b0;
+  --k-divider: #e1e4e8;
+  /* Errors; links are blue now, so they can no longer double as red. */
+  --k-danger: #cf222e;
 
-  /* Derived semi-transparent selection from --k-link (#A4552F) */
-  --k-selection-bg: rgba(164, 85, 47, 0.22);
+  /* Derived semi-transparent selection from --k-accent (#4183C4) */
+  --k-selection-bg: rgba(65, 131, 196, 0.22);
 
   /* #81 tab bar */
   --k-tab-track-bg: var(--k-surface);
@@ -28,7 +30,7 @@
     var(--k-surface)
   );
   --k-tab-active-bg: color-mix(in srgb, var(--k-bg) 45%, #fff);
-  --k-tab-active-shadow: 0 1px 2px rgba(43, 38, 34, 0.12);
+  --k-tab-active-shadow: 0 1px 2px rgba(31, 35, 40, 0.12);
   --k-tab-inactive-text: color-mix(
     in srgb,
     var(--k-text-muted) 80%,

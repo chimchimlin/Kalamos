@@ -3,7 +3,7 @@ import { DEFAULT_UI_LOCALE, initUiLocale } from "../i18n";
 import { getSettings, resetMockState, seedMockCustomTheme } from "../ipc";
 import { createKalamosApp, type KalamosApp } from "../main";
 import {
-  applySystemDarkTheme,
+  applyThemeWithCustomCss,
   CUSTOM_THEME_STYLE_ID,
   detectBaseThemeForCustomCss,
 } from "./theme-menu";
@@ -34,7 +34,6 @@ describe("Theme Menu & Custom CSS (TH-01)", () => {
     initUiLocale(DEFAULT_UI_LOCALE);
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("data-custom-theme");
-    document.documentElement.removeAttribute("data-system-dark-theme");
     document.getElementById(CUSTOM_THEME_STYLE_ID)?.remove();
     setupDom();
   });
@@ -45,7 +44,7 @@ describe("Theme Menu & Custom CSS (TH-01)", () => {
     initUiLocale(DEFAULT_UI_LOCALE);
   });
 
-  it("lists system, Papyros, Melan, Nyx, and custom themes in theme-menu and applies selected theme immediately", async () => {
+  it("lists system, Papyros, Melan, and custom themes in theme-menu and applies selected theme immediately", async () => {
     seedMockCustomTheme(
       "sepia",
       ":root[data-custom-theme] { color-scheme: light; --k-bg: #f4ecd8; --k-font-size: 19px; }",
@@ -85,7 +84,6 @@ describe("Theme Menu & Custom CSS (TH-01)", () => {
       "system:跟隨系統",
       "papyros:Papyros（莎草紙）",
       "melan:Melan（墨）",
-      "nyx:Nyx（夜）",
       "custom:night:night",
       "custom:sepia:sepia",
     ]);
@@ -101,16 +99,7 @@ describe("Theme Menu & Custom CSS (TH-01)", () => {
     expect(document.getElementById(CUSTOM_THEME_STYLE_ID)).toBeNull();
     expect((await getSettings()).theme).toBe("melan");
 
-    // Select Nyx
-    const nyxOpt = menuEl.querySelector<HTMLButtonElement>(
-      '[data-theme-id="nyx"]',
-    )!;
-    nyxOpt.click();
-    await new Promise((r) => setTimeout(r, 0));
-
-    expect(document.documentElement.getAttribute("data-theme")).toBe("nyx");
-    expect(document.getElementById(CUSTOM_THEME_STYLE_ID)).toBeNull();
-    expect((await getSettings()).theme).toBe("nyx");
+    expect(menuEl.querySelector('[data-theme-id="nyx"]')).toBeNull();
 
     // Select custom:sepia -> injects <style id="k-custom-theme"> and sets base theme
     const sepiaOpt = menuEl.querySelector<HTMLButtonElement>(
@@ -210,22 +199,7 @@ describe("Theme Menu & Custom CSS (TH-01)", () => {
     expect(document.documentElement.getAttribute("data-theme")).toBe("melan");
     expect((await getSettings()).theme).toBe("melan");
 
-    // 3rd Ctrl+Cmd+T: melan -> nyx
-    window.dispatchEvent(
-      new KeyboardEvent("keydown", {
-        key: "t",
-        code: "KeyT",
-        ctrlKey: true,
-        metaKey: true,
-        bubbles: true,
-      }),
-    );
-    await new Promise((r) => setTimeout(r, 0));
-    expect(app.themeMenu.getCurrentTheme()).toBe("nyx");
-    expect(document.documentElement.getAttribute("data-theme")).toBe("nyx");
-    expect((await getSettings()).theme).toBe("nyx");
-
-    // 4th Ctrl+Cmd+T: nyx -> custom:night
+    // 3rd Ctrl+Cmd+T: melan -> custom:night
     window.dispatchEvent(
       new KeyboardEvent("keydown", {
         key: "t",
@@ -243,12 +217,12 @@ describe("Theme Menu & Custom CSS (TH-01)", () => {
     expect((await getSettings()).theme).toBe("custom:night");
   });
 
-  it("supports data-base-theme: nyx for custom themes (even with color-scheme: dark) and localized English names", async () => {
+  it("treats the removed Nyx theme as Melan (saved settings and old custom CSS)", async () => {
     expect(
       detectBaseThemeForCustomCss(
         "/* data-base-theme: nyx */\n:root[data-custom-theme] { color-scheme: dark; --k-accent: #7aa2f7; }",
       ),
-    ).toBe("nyx");
+    ).toBe("melan");
     expect(
       detectBaseThemeForCustomCss(
         "/* data-base-theme: melan */\n:root[data-custom-theme] { color-scheme: dark; }",
@@ -260,11 +234,11 @@ describe("Theme Menu & Custom CSS (TH-01)", () => {
       ),
     ).toBe("melan");
 
-    seedMockCustomTheme(
-      "obsidian",
-      "/* data-base-theme: nyx */\n:root[data-custom-theme] { color-scheme: dark; --k-accent: #a6d189; }",
-    );
+    await applyThemeWithCustomCss("nyx");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("melan");
+  });
 
+  it("lists localized English theme names", async () => {
     initUiLocale("en");
     app = createKalamosApp(document);
     await app.init();
@@ -277,24 +251,7 @@ describe("Theme Menu & Custom CSS (TH-01)", () => {
       "system:Follow System",
       "papyros:Papyros",
       "melan:Melan",
-      "nyx:Nyx",
       "custom:night:night",
-      "custom:obsidian:obsidian",
     ]);
-
-    await app.themeMenu.selectTheme("custom:obsidian");
-    expect(document.documentElement.getAttribute("data-theme")).toBe("nyx");
-    expect(document.documentElement.getAttribute("data-custom-theme")).toBe(
-      "custom:obsidian",
-    );
-
-    applySystemDarkTheme("nyx");
-    expect(
-      document.documentElement.getAttribute("data-system-dark-theme"),
-    ).toBe("nyx");
-    applySystemDarkTheme("melan");
-    expect(
-      document.documentElement.hasAttribute("data-system-dark-theme"),
-    ).toBe(false);
   });
 });

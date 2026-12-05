@@ -1,4 +1,4 @@
-/* #148 Local Version History modal — uses Kalamos theme tokens (Papyros / Melan / Nyx / custom). */
+/* #148 Local Version History modal — uses Kalamos theme tokens (Papyros / Melan / custom). */
 
 .k-hist-backdrop {
   position: fixed;
@@ -16,9 +16,9 @@
   height: min(640px, 84vh);
   display: flex;
   flex-direction: column;
-  background-color: var(--k-bg, #f5efe0);
-  color: var(--k-text, #2b2622);
-  border: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-bg, #ffffff);
+  color: var(--k-text, #333333);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 12px;
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.26);
   font-family: var(--k-font-ui, Inter, "Noto Sans TC", sans-serif);
@@ -45,7 +45,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  border-bottom: 1px solid var(--k-divider, #d9cdb3);
+  border-bottom: 1px solid var(--k-divider, #e1e4e8);
 }
 
 .k-hist-heading {
@@ -65,7 +65,7 @@
 
 .k-hist-subtitle {
   font-size: 12.5px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -82,16 +82,16 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background-color: var(--k-surface, #ede4cf);
-  border-right: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-surface, #f6f8fa);
+  border-right: 1px solid var(--k-divider, #e1e4e8);
 }
 
 .k-hist-sidebar-header {
   padding: 8px 12px 6px;
   font-size: 11.5px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   border-bottom: 1px solid
-    color-mix(in srgb, var(--k-divider, #d9cdb3) 65%, transparent);
+    color-mix(in srgb, var(--k-divider, #e1e4e8) 65%, transparent);
   min-height: 29px;
 }
 
@@ -115,7 +115,7 @@
   border-left: 2px solid transparent;
   border-radius: 6px;
   background: transparent;
-  color: var(--k-text, #2b2622);
+  color: var(--k-text, #333333);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -127,7 +127,7 @@
 .k-hist-item:hover {
   background-color: color-mix(
     in srgb,
-    var(--k-divider, #d9cdb3) 45%,
+    var(--k-divider, #e1e4e8) 45%,
     transparent
   );
 }
@@ -135,16 +135,16 @@
 .k-hist-item[aria-selected="true"] {
   background-color: color-mix(
     in srgb,
-    var(--k-accent, #5e7a4a) 16%,
-    var(--k-bg, #f5efe0)
+    var(--k-accent, #4183c4) 16%,
+    var(--k-bg, #ffffff)
   );
-  border-left-color: var(--k-accent, #5e7a4a);
+  border-left-color: var(--k-accent, #4183c4);
 }
 
 .k-hist-item:focus-visible,
 .k-hist-button:focus-visible {
   outline: 2px solid
-    color-mix(in srgb, var(--k-accent, #5e7a4a) 65%, transparent);
+    color-mix(in srgb, var(--k-accent, #4183c4) 65%, transparent);
   outline-offset: 1px;
 }
 
@@ -156,7 +156,7 @@
 
 .k-hist-size {
   font-size: 11.5px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   font-variant-numeric: tabular-nums;
 }
 
@@ -165,7 +165,7 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background-color: var(--k-bg, #f5efe0);
+  background-color: var(--k-bg, #ffffff);
 }
 
 .k-hist-preview-bar {
@@ -176,10 +176,10 @@
   padding: 8px 14px;
   background-color: color-mix(
     in srgb,
-    var(--k-surface, #ede4cf) 65%,
-    var(--k-bg, #f5efe0)
+    var(--k-surface, #f6f8fa) 65%,
+    var(--k-bg, #ffffff)
   );
-  border-bottom: 1px solid var(--k-divider, #d9cdb3);
+  border-bottom: 1px solid var(--k-divider, #e1e4e8);
   font-size: 12px;
 }
 
@@ -188,7 +188,7 @@
 }
 
 .k-hist-legend {
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-hist-stats {
@@ -201,7 +201,7 @@
 }
 
 .k-hist-stat-add {
-  color: var(--k-accent, #5e7a4a);
+  color: var(--k-accent, #4183c4);
 }
 
 .k-hist-stat-del {
@@ -211,7 +211,7 @@
 .k-hist-stat-same {
   font-family: inherit;
   font-weight: 500;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-hist-diff {
@@ -235,7 +235,7 @@
 .k-hist-line-added {
   background-color: color-mix(
     in srgb,
-    var(--k-accent, #5e7a4a) 16%,
+    var(--k-accent, #4183c4) 16%,
     transparent
   );
 }
@@ -247,7 +247,7 @@
 .k-hist-ln {
   padding-right: 8px;
   text-align: right;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   user-select: none;
   font-variant-numeric: tabular-nums;
   opacity: 0.78;
@@ -260,7 +260,7 @@
 }
 
 .k-hist-line-added .k-hist-sign {
-  color: var(--k-accent, #5e7a4a);
+  color: var(--k-accent, #4183c4);
 }
 
 .k-hist-line-removed .k-hist-sign {
@@ -281,7 +281,7 @@
   font-family: var(--k-font-ui, Inter, "Noto Sans TC", sans-serif);
   font-size: 13px;
   line-height: 1.6;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-hist-empty[data-error="true"] {
@@ -294,13 +294,13 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 18px;
-  border-top: 1px solid var(--k-divider, #d9cdb3);
-  background-color: var(--k-surface, #ede4cf);
+  border-top: 1px solid var(--k-divider, #e1e4e8);
+  background-color: var(--k-surface, #f6f8fa);
 }
 
 .k-hist-hint {
   font-size: 12px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-hist-actions {
@@ -312,9 +312,9 @@
 
 .k-hist-button {
   padding: 6px 14px;
-  border: 1px solid var(--k-divider, #d9cdb3);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 6px;
-  background-color: var(--k-bg, #f5efe0);
+  background-color: var(--k-bg, #ffffff);
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -322,7 +322,7 @@
 }
 
 .k-hist-button:hover:not(:disabled) {
-  border-color: var(--k-accent, #5e7a4a);
+  border-color: var(--k-accent, #4183c4);
 }
 
 .k-hist-button:disabled {
@@ -331,8 +331,8 @@
 }
 
 .k-hist-button-primary {
-  border-color: var(--k-accent, #5e7a4a);
-  background-color: var(--k-accent, #5e7a4a);
+  border-color: var(--k-accent, #4183c4);
+  background-color: var(--k-accent, #4183c4);
   color: var(--k-hist-accent-text, var(--k-accent-text, #ffffff));
   font-weight: 500;
 }
@@ -349,7 +349,7 @@
 
   .k-hist-sidebar {
     border-right: none;
-    border-bottom: 1px solid var(--k-divider, #d9cdb3);
+    border-bottom: 1px solid var(--k-divider, #e1e4e8);
   }
 
   .k-hist-footer {

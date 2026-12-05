@@ -6,7 +6,7 @@ import { boot, getDoc, MOD, nextFrames } from "./helpers";
 /**
  * #145: External file change detection (auto-reload clean file, conflict banner
  * with paused autosave, external delete/rename banner, self-save non-false-positive,
- * pre-save defense, and Papyros / Melan / Nyx theme rendering).
+ * pre-save defense, and Papyros / Melan theme rendering).
  */
 
 test.beforeEach(async ({ page }) => {
@@ -244,7 +244,6 @@ test("#145 AC4 & pre-save defense: self-save does not trigger false positive, st
 const THEMES = [
   { name: "papyros", theme: "papyros", scheme: "light" },
   { name: "melan", theme: "melan", scheme: "dark" },
-  { name: "nyx", theme: "nyx", scheme: "dark" },
 ] as const;
 
 for (const look of THEMES) {

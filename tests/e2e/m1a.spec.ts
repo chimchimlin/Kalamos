@@ -587,7 +587,7 @@ test("AC12 outline lists heading levels, click scrolls, active section highlight
 // AC13 — theme menu: built-ins + custom themes, applies immediately, persists
 // ---------------------------------------------------------------------------
 
-test("AC13 theme menu lists Papyros, Melan, Nyx and custom themes; selection applies and persists", async ({
+test("AC13 theme menu lists Papyros, Melan and custom themes; selection applies and persists", async ({
   page,
 }) => {
   await page.getByTestId("theme-menu-button").click();
@@ -597,7 +597,7 @@ test("AC13 theme menu lists Papyros, Melan, Nyx and custom themes; selection app
     .getByTestId("theme-option")
     .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.themeId));
   expect(ids).toEqual(
-    expect.arrayContaining(["papyros", "melan", "nyx", "custom:night"]),
+    expect.arrayContaining(["papyros", "melan", "custom:night"]),
   );
 
   await page
@@ -609,29 +609,12 @@ test("AC13 theme menu lists Papyros, Melan, Nyx and custom themes; selection app
     .poll(() =>
       page.evaluate(() => getComputedStyle(document.body).backgroundColor),
     )
-    .toBe("rgb(28, 26, 23)");
+    .toBe("rgb(43, 45, 49)");
   await expect
     .poll(() =>
       withIpc<string>(page, "return (await ipc.getSettings()).theme;"),
     )
     .toBe("melan");
-
-  // Select Nyx (#137)
-  await page.getByTestId("theme-menu-button").click();
-  await page
-    .locator('[data-testid="theme-option"][data-theme-id="nyx"]')
-    .click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "nyx");
-  await expect
-    .poll(() =>
-      page.evaluate(() => getComputedStyle(document.body).backgroundColor),
-    )
-    .toBe("rgb(18, 17, 16)");
-  await expect
-    .poll(() =>
-      withIpc<string>(page, "return (await ipc.getSettings()).theme;"),
-    )
-    .toBe("nyx");
 
   // A CSS file dropped into themes/ appears the next time the menu opens.
   await withIpc(
@@ -669,31 +652,22 @@ test("AC13 theme menu lists Papyros, Melan, Nyx and custom themes; selection app
 
 const PRD_PALETTE: Record<string, Record<string, string>> = {
   papyros: {
-    "--k-bg": "#f5efe0",
-    "--k-surface": "#ede4cf",
-    "--k-text": "#2b2622",
-    "--k-text-muted": "#6e6355",
-    "--k-accent": "#5e7a4a",
-    "--k-link": "#a4552f",
-    "--k-divider": "#d9cdb3",
+    "--k-bg": "#ffffff",
+    "--k-surface": "#f6f8fa",
+    "--k-text": "#333333",
+    "--k-text-muted": "#636c76",
+    "--k-accent": "#4183c4",
+    "--k-link": "#3572b0",
+    "--k-divider": "#e1e4e8",
   },
   melan: {
-    "--k-bg": "#1c1a17",
-    "--k-surface": "#25221e",
-    "--k-text": "#e8e0d0",
-    "--k-text-muted": "#9c9384",
-    "--k-accent": "#93ae7c",
-    "--k-link": "#d98a63",
-    "--k-divider": "#3a362f",
-  },
-  nyx: {
-    "--k-bg": "#121110",
-    "--k-surface": "#1a1917",
-    "--k-text": "#e6e0d6",
-    "--k-text-muted": "#9a9285",
-    "--k-accent": "#93ae7c",
-    "--k-link": "#de9068",
-    "--k-divider": "#2b2926",
+    "--k-bg": "#2b2d31",
+    "--k-surface": "#25272b",
+    "--k-text": "#dcdee1",
+    "--k-text-muted": "#a0a5ac",
+    "--k-accent": "#6d9fd6",
+    "--k-link": "#8ab4f8",
+    "--k-divider": "#3e4147",
   },
 };
 
@@ -720,7 +694,7 @@ async function readTokens(page: Page): Promise<Record<string, string>> {
   }, Object.keys(PRD_PALETTE.papyros));
 }
 
-for (const theme of ["papyros", "melan", "nyx"]) {
+for (const theme of ["papyros", "melan"]) {
   test(`AC14 ${theme} palette equals spec and text contrast ≥ 4.5:1`, async ({
     page,
   }) => {
@@ -741,11 +715,9 @@ for (const theme of ["papyros", "melan", "nyx"]) {
     expect(
       contrast(tokens["--k-link"], tokens["--k-bg"]),
     ).toBeGreaterThanOrEqual(4.5);
-    if (theme === "nyx") {
-      expect(
-        contrast(tokens["--k-link"], tokens["--k-surface"]),
-      ).toBeGreaterThanOrEqual(4.5);
-    }
+    expect(
+      contrast(tokens["--k-link"], tokens["--k-surface"]),
+    ).toBeGreaterThanOrEqual(4.5);
   });
 }
 

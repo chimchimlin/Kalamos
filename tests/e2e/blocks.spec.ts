@@ -754,25 +754,15 @@ test.describe("#11 diagrams", () => {
     // Melan text is light on a dark background.
     expect((r + g + b) / 3).toBeGreaterThan(128);
 
-    // #137: Switching Melan -> Nyx re-renders Mermaid with Nyx's palette (#1a1917 surface).
-    const melanSvg = await diagram.locator("svg").first().innerHTML();
-    await page.evaluate(() =>
-      document.documentElement.setAttribute("data-theme", "nyx"),
-    );
-    await expect
-      .poll(async () => diagram.locator("svg").first().innerHTML(), {
-        timeout: 10_000,
-      })
-      .not.toBe(melanSvg);
-    const nyxSvg = await diagram.locator("svg").first().innerHTML();
-    expect(nyxSvg.toLowerCase()).toContain("#1a1917");
-    expect(nyxSvg.toLowerCase()).not.toContain("#25221e");
+    // Melan's surface color reaches the Mermaid palette.
+    expect(
+      (await diagram.locator("svg").first().innerHTML()).toLowerCase(),
+    ).toContain("#25272b");
 
-    // #137: Follow System + changing systemDarkTheme from Melan to Nyx also re-renders Mermaid.
+    // Follow System in OS dark mode renders with Melan too.
     await page.emulateMedia({ colorScheme: "dark" });
     await page.evaluate(() => {
       document.documentElement.removeAttribute("data-theme");
-      document.documentElement.removeAttribute("data-system-dark-theme");
     });
     await expect
       .poll(
@@ -780,17 +770,7 @@ test.describe("#11 diagrams", () => {
           (await diagram.locator("svg").first().innerHTML()).toLowerCase(),
         { timeout: 10_000 },
       )
-      .toContain("#25221e");
-    await page.evaluate(() => {
-      document.documentElement.setAttribute("data-system-dark-theme", "nyx");
-    });
-    await expect
-      .poll(
-        async () =>
-          (await diagram.locator("svg").first().innerHTML()).toLowerCase(),
-        { timeout: 10_000 },
-      )
-      .toContain("#1a1917");
+      .toContain("#25272b");
   });
 });
 

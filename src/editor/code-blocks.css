@@ -1,58 +1,57 @@
 /**
  * Kalamos Fenced Code Blocks & Low-Saturation Syntax Highlighting (BL-02)
- * Colors derive strictly from theme tokens (--k-bg, --k-surface, --k-text,
- * --k-text-muted, --k-accent, --k-link, --k-divider).
+ * Syntax hues are fixed per theme; everything else uses theme tokens.
  */
 
+/* Link and accent are both blue, so syntax colors get their own hues
+   (GitHub-style) instead of deriving from those tokens. */
 :root,
 :root[data-theme="papyros"],
 [data-theme="papyros"] {
-  --k-syntax-keyword: var(--k-link);
-  --k-syntax-string: var(--k-accent);
+  --k-syntax-keyword: #cf222e;
+  --k-syntax-string: #0a3069;
   --k-syntax-comment: var(--k-text-muted);
-  --k-syntax-number: color-mix(in srgb, var(--k-link) 75%, var(--k-text));
-  --k-syntax-function: color-mix(in srgb, var(--k-accent) 70%, var(--k-text));
-  --k-syntax-type: color-mix(in srgb, var(--k-link) 55%, var(--k-accent));
+  --k-syntax-number: #0550ae;
+  --k-syntax-function: #8250df;
+  --k-syntax-type: #953800;
   --k-syntax-operator: color-mix(
     in srgb,
     var(--k-text-muted) 85%,
     var(--k-text)
   );
-  --k-syntax-property: color-mix(in srgb, var(--k-text) 80%, var(--k-link));
+  --k-syntax-property: #0550ae;
 }
 
 :root[data-theme="melan"],
-[data-theme="melan"],
-:root[data-theme="nyx"],
-[data-theme="nyx"] {
-  --k-syntax-keyword: var(--k-link);
-  --k-syntax-string: var(--k-accent);
+[data-theme="melan"] {
+  --k-syntax-keyword: #ff7b72;
+  --k-syntax-string: #a5d6ff;
   --k-syntax-comment: var(--k-text-muted);
-  --k-syntax-number: color-mix(in srgb, var(--k-link) 80%, var(--k-text));
-  --k-syntax-function: color-mix(in srgb, var(--k-accent) 75%, var(--k-text));
-  --k-syntax-type: color-mix(in srgb, var(--k-accent) 60%, var(--k-link));
+  --k-syntax-number: #79c0ff;
+  --k-syntax-function: #d2a8ff;
+  --k-syntax-type: #ffa657;
   --k-syntax-operator: color-mix(
     in srgb,
     var(--k-text-muted) 85%,
     var(--k-text)
   );
-  --k-syntax-property: color-mix(in srgb, var(--k-text) 82%, var(--k-link));
+  --k-syntax-property: #79c0ff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --k-syntax-keyword: var(--k-link);
-    --k-syntax-string: var(--k-accent);
+    --k-syntax-keyword: #ff7b72;
+    --k-syntax-string: #a5d6ff;
     --k-syntax-comment: var(--k-text-muted);
-    --k-syntax-number: color-mix(in srgb, var(--k-link) 80%, var(--k-text));
-    --k-syntax-function: color-mix(in srgb, var(--k-accent) 75%, var(--k-text));
-    --k-syntax-type: color-mix(in srgb, var(--k-accent) 60%, var(--k-link));
+    --k-syntax-number: #79c0ff;
+    --k-syntax-function: #d2a8ff;
+    --k-syntax-type: #ffa657;
     --k-syntax-operator: color-mix(
       in srgb,
       var(--k-text-muted) 85%,
       var(--k-text)
     );
-    --k-syntax-property: color-mix(in srgb, var(--k-text) 82%, var(--k-link));
+    --k-syntax-property: #79c0ff;
   }
 }
 

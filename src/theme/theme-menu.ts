@@ -4,7 +4,6 @@ import {
   getSettings,
   listThemes,
   readThemeCss,
-  type SystemDarkTheme,
   setSettings,
   type ThemeInfo,
 } from "../ipc";
@@ -12,28 +11,12 @@ import { actionShortcut } from "../menu/menu-dispatch";
 
 export const CUSTOM_THEME_STYLE_ID = "k-custom-theme";
 
-export type BuiltinThemeId = "papyros" | "melan" | "nyx";
+export type BuiltinThemeId = "papyros" | "melan";
 
 export interface ThemeOptionItem {
   id: string;
   label: string;
   builtin: boolean;
-}
-
-export function normalizeSystemDarkTheme(
-  value?: string | null,
-): SystemDarkTheme {
-  return value === "nyx" ? "nyx" : "melan";
-}
-
-export function applySystemDarkTheme(darkTheme?: string | null): void {
-  if (typeof document === "undefined") return;
-  const normalized = normalizeSystemDarkTheme(darkTheme);
-  if (normalized === "nyx") {
-    document.documentElement.setAttribute("data-system-dark-theme", "nyx");
-  } else {
-    document.documentElement.removeAttribute("data-system-dark-theme");
-  }
 }
 
 export function builtinThemeLabel(id: string, fallback: string): string {
@@ -42,18 +25,14 @@ export function builtinThemeLabel(id: string, fallback: string): string {
       return t("theme.papyros");
     case "melan":
       return t("theme.melan");
-    case "nyx":
-      return t("theme.nyx");
     default:
       return fallback;
   }
 }
 
 export function detectBaseThemeForCustomCss(css: string): BuiltinThemeId {
-  if (/data-base-theme\s*:\s*nyx/i.test(css)) {
-    return "nyx";
-  }
-  if (/data-base-theme\s*:\s*melan/i.test(css)) {
+  // "nyx" was a built-in dark theme before Melan became the only one.
+  if (/data-base-theme\s*:\s*(melan|nyx)/i.test(css)) {
     return "melan";
   }
   if (/data-base-theme\s*:\s*papyros/i.test(css)) {
@@ -70,10 +49,7 @@ export function detectBaseThemeForCustomCss(css: string): BuiltinThemeId {
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-color-scheme: dark)").matches
   ) {
-    return typeof document !== "undefined" &&
-      document.documentElement.getAttribute("data-system-dark-theme") === "nyx"
-      ? "nyx"
-      : "melan";
+    return "melan";
   }
   return "papyros";
 }
@@ -109,7 +85,9 @@ function setCustomThemeStyleEl(
 export async function applyThemeWithCustomCss(themeId: string): Promise<void> {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
-  const normalized = themeId?.trim() || "system";
+  const trimmed = themeId?.trim() || "system";
+  // Nyx was removed; a stale "nyx" (e.g. from an old session) shows Melan.
+  const normalized = trimmed === "nyx" ? "melan" : trimmed;
 
   if (normalized === "system") {
     removeCustomThemeStyleEl();
@@ -118,11 +96,7 @@ export async function applyThemeWithCustomCss(themeId: string): Promise<void> {
     return;
   }
 
-  if (
-    normalized === "papyros" ||
-    normalized === "melan" ||
-    normalized === "nyx"
-  ) {
+  if (normalized === "papyros" || normalized === "melan") {
     removeCustomThemeStyleEl();
     root.removeAttribute("data-custom-theme");
     root.setAttribute("data-theme", normalized);
@@ -181,7 +155,6 @@ export function createThemeMenu(
       systemOption(),
       { id: "papyros", label: t("theme.papyros"), builtin: true },
       { id: "melan", label: t("theme.melan"), builtin: true },
-      { id: "nyx", label: t("theme.nyx"), builtin: true },
     ];
   }
 

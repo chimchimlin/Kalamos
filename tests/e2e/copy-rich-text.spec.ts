@@ -255,7 +255,7 @@ test.describe("#144 Copy as Rich Text / HTML", () => {
     expect(await getDoc(page)).toBe(doc);
   });
 
-  test("shows clear status bar feedback across Papyros, Melan, and Nyx themes", async ({
+  test("shows clear status bar feedback across Papyros and Melan themes", async ({
     page,
   }) => {
     const shotsDir = process.env.KALAMOS_SHOTS_144_DIR;
@@ -281,7 +281,7 @@ test.describe("#144 Copy as Rich Text / HTML", () => {
     await setDoc(page, doc, 0);
     await expect(page.getByTestId("word-count")).not.toHaveText("0 字");
 
-    for (const theme of ["papyros", "melan", "nyx"] as const) {
+    for (const theme of ["papyros", "melan"] as const) {
       await page.evaluate(async (t) => {
         const main = await import("/src/main.ts" as string);
         main.applyTheme(t);

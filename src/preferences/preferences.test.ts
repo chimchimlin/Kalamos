@@ -25,7 +25,6 @@ function makeValues(
     codeLineNumbers: false,
     mathAutoNumber: false,
     theme: "papyros",
-    systemDarkTheme: "melan",
     imageRootDir: null,
     uploadOnInsert: false,
     uploadCommand: null,
@@ -211,18 +210,15 @@ describe("preferences language notice", () => {
     }
   });
 
-  it("lets the user choose Melan or Nyx for the system dark theme in Appearance", async () => {
-    const values = makeValues({ theme: "system", systemDarkTheme: "melan" });
-    const applyChange = vi.fn();
+  it("has no system dark theme picker now that Melan is the only dark theme", async () => {
     const host: PreferencesHost = {
-      getValues: () => ({ ...values }),
+      getValues: () => makeValues({ theme: "system" }),
       getThemes: () => [
         { id: "system", label: "跟隨系統" },
         { id: "papyros", label: "Papyros（莎草紙）" },
         { id: "melan", label: "Melan（墨）" },
-        { id: "nyx", label: "Nyx（夜）" },
       ],
-      applyChange,
+      applyChange: vi.fn(),
       saveUiLocale: async () => {},
       restartApp: async () => {},
       pickImageRootDir: async () => null,
@@ -233,19 +229,9 @@ describe("preferences language notice", () => {
     const prefs = createPreferences(host, document);
     try {
       await prefs.open("appearance");
-      const darkSelect = document.querySelector<HTMLSelectElement>(
-        '[data-testid="pref-system-dark-theme"]',
-      )!;
-      expect(darkSelect).not.toBeNull();
-      expect(darkSelect.value).toBe("melan");
-      expect(Array.from(darkSelect.options).map((o) => o.value)).toEqual([
-        "melan",
-        "nyx",
-      ]);
-
-      darkSelect.value = "nyx";
-      darkSelect.dispatchEvent(new Event("change"));
-      expect(applyChange).toHaveBeenCalledWith({ systemDarkTheme: "nyx" });
+      expect(
+        document.querySelector('[data-testid="pref-system-dark-theme"]'),
+      ).toBeNull();
     } finally {
       prefs.destroy();
     }

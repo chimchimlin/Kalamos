@@ -280,13 +280,13 @@ test.describe("#174 Smart Paste & Paste as Plain Text", () => {
     await expect.poll(() => getDoc(page)).toBe("Heading bold");
   });
 
-  test("Preferences Editor tab and Shortcuts modal render cleanly across Papyros, Melan, and Nyx themes", async ({
+  test("Preferences Editor tab and Shortcuts modal render cleanly across Papyros and Melan themes", async ({
     page,
   }) => {
     const shotsDir = process.env.KALAMOS_SHOTS_174_DIR;
     await setDoc(page, "# Smart Paste\n\n支援 **智慧貼上** 與貼上純文字。", 0);
 
-    for (const theme of ["papyros", "melan", "nyx"] as const) {
+    for (const theme of ["papyros", "melan"] as const) {
       await page.evaluate(async (t) => {
         const main = await import("/src/main.ts" as string);
         main.applyTheme(t);

@@ -22,9 +22,9 @@
   max-height: min(520px, 76vh);
   display: flex;
   flex-direction: column;
-  background-color: var(--k-bg, #f5efe0);
-  color: var(--k-text, #2b2622);
-  border: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-bg, #ffffff);
+  color: var(--k-text, #333333);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 12px;
   box-shadow:
     0 18px 44px rgba(0, 0, 0, 0.2),
@@ -58,13 +58,13 @@
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  background-color: var(--k-surface, #ede4cf);
-  border-bottom: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-surface, #f6f8fa);
+  border-bottom: 1px solid var(--k-divider, #e1e4e8);
 }
 
 .k-qo-search-icon {
   flex: none;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-qo-input {
@@ -73,7 +73,7 @@
   border: none;
   outline: none;
   background: transparent;
-  color: var(--k-text, #2b2622);
+  color: var(--k-text, #333333);
   font-family: inherit;
   font-size: 14.5px;
   line-height: 1.4;
@@ -81,7 +81,7 @@
 }
 
 .k-qo-input::placeholder {
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-qo-clear {
@@ -95,7 +95,7 @@
   border: none;
   border-radius: 5px;
   background: transparent;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   cursor: pointer;
   transition:
     background-color var(--k-transition-fast, 150ms ease-out),
@@ -107,8 +107,8 @@
 }
 
 .k-qo-clear:hover {
-  background-color: color-mix(in srgb, var(--k-text, #2b2622) 10%, transparent);
-  color: var(--k-text, #2b2622);
+  background-color: color-mix(in srgb, var(--k-text, #333333) 10%, transparent);
+  color: var(--k-text, #333333);
 }
 
 .k-qo-section {
@@ -116,7 +116,7 @@
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   user-select: none;
 }
 
@@ -140,7 +140,7 @@
   border-left: 2px solid transparent;
   border-radius: 7px;
   background: transparent;
-  color: var(--k-text, #2b2622);
+  color: var(--k-text, #333333);
   font-family: inherit;
   font-size: 13.5px;
   line-height: 1.35;
@@ -154,7 +154,7 @@
 .k-qo-item:hover {
   background-color: color-mix(
     in srgb,
-    var(--k-divider, #d9cdb3) 40%,
+    var(--k-divider, #e1e4e8) 40%,
     transparent
   );
 }
@@ -162,26 +162,26 @@
 .k-qo-item[aria-selected="true"] {
   background-color: color-mix(
     in srgb,
-    var(--k-accent, #5e7a4a) 15%,
-    var(--k-surface, #ede4cf)
+    var(--k-accent, #4183c4) 15%,
+    var(--k-surface, #f6f8fa)
   );
-  border-left-color: var(--k-accent, #5e7a4a);
+  border-left-color: var(--k-accent, #4183c4);
 }
 
 .k-qo-item-icon {
   flex: none;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-qo-item[aria-selected="true"] .k-qo-item-icon {
-  color: var(--k-accent, #5e7a4a);
+  color: var(--k-accent, #4183c4);
 }
 
 .k-qo-name {
   flex: 0 1 auto;
   min-width: 0;
   font-weight: 500;
-  color: var(--k-text, #2b2622);
+  color: var(--k-text, #333333);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -191,7 +191,7 @@
   flex: 1 1 auto;
   min-width: 0;
   font-size: 12px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -202,10 +202,10 @@
   padding: 1px 6px;
   border-radius: 999px;
   font-size: 11px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   background-color: color-mix(
     in srgb,
-    var(--k-divider, #d9cdb3) 55%,
+    var(--k-divider, #e1e4e8) 55%,
     transparent
   );
 }
@@ -213,10 +213,10 @@
 .k-qo-match {
   background-color: color-mix(
     in srgb,
-    var(--k-accent, #5e7a4a) 22%,
+    var(--k-accent, #4183c4) 22%,
     transparent
   );
-  color: var(--k-accent, #5e7a4a);
+  color: var(--k-accent, #4183c4);
   font-weight: 600;
   border-radius: 2px;
   padding: 0 1px;
@@ -226,7 +226,7 @@
   padding: 24px 16px;
   text-align: center;
   font-size: 13px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-qo-footer {
@@ -236,10 +236,10 @@
   gap: 12px;
   padding: 7px 14px;
   border-top: 1px solid
-    color-mix(in srgb, var(--k-divider, #d9cdb3) 75%, transparent);
-  background-color: var(--k-surface, #ede4cf);
+    color-mix(in srgb, var(--k-divider, #e1e4e8) 75%, transparent);
+  background-color: var(--k-surface, #f6f8fa);
   font-size: 11.5px;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   user-select: none;
 }
 

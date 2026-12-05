@@ -147,11 +147,11 @@
 }
 
 .k-tab[data-external-status="conflict"] .k-tab-dirty-dot {
-  background-color: var(--k-link, #a4552f);
+  background-color: var(--k-link, #3572b0);
 }
 
 .k-tab[data-external-status="missing"] .k-tab-dirty-dot {
-  background-color: var(--k-danger, var(--k-link, #a4552f));
+  background-color: var(--k-danger, var(--k-link, #3572b0));
 }
 
 .k-tabbar-new {

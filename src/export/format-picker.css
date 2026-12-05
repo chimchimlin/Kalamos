@@ -14,9 +14,9 @@
 .k-format-picker {
   min-width: 260px;
   padding: 10px;
-  background-color: var(--k-surface, #ede4cf);
-  color: var(--k-text, #2b2622);
-  border: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-surface, #f6f8fa);
+  color: var(--k-text, #333333);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 10px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
   display: flex;
@@ -29,7 +29,7 @@
   margin: 2px 8px 8px;
   font-size: 0.9em;
   font-weight: 600;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-format-option {
@@ -51,7 +51,7 @@
 .k-format-option:focus-visible {
   background-color: color-mix(
     in srgb,
-    var(--k-accent, #5e7a4a) 16%,
+    var(--k-accent, #4183c4) 16%,
     transparent
   );
   outline: none;
@@ -59,17 +59,17 @@
 
 .k-format-option-desc {
   font-size: 0.82em;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-format-cancel {
   margin-top: 6px;
   align-self: flex-end;
   padding: 4px 10px;
-  border: 1px solid var(--k-divider, #d9cdb3);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 6px;
   background: transparent;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   font: inherit;
   font-size: 0.85em;
   cursor: pointer;

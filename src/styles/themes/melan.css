@@ -1,6 +1,6 @@
 /**
- * Kalamos Built-in Theme: Melan (μέλαν — 墨，深色)
- * Color palette defined strictly per PRD §12.3.
+ * Kalamos Built-in Theme: Melan (μέλαν — 深色)
+ * Neutral blue-grey night palette (PRD §12.3).
  */
 
 :root[data-theme="melan"],
@@ -8,16 +8,17 @@
   color-scheme: dark;
 
   /* PRD §12.3 Palette */
-  --k-bg: #1c1a17;
-  --k-surface: #25221e;
-  --k-text: #e8e0d0;
-  --k-text-muted: #9c9384;
-  --k-accent: #93ae7c;
-  --k-link: #d98a63;
-  --k-divider: #3a362f;
+  --k-bg: #2b2d31;
+  --k-surface: #25272b;
+  --k-text: #dcdee1;
+  --k-text-muted: #a0a5ac;
+  --k-accent: #6d9fd6;
+  --k-link: #8ab4f8;
+  --k-divider: #3e4147;
+  --k-danger: #ff7b72;
 
-  /* Derived semi-transparent selection from --k-link (#D98A63) */
-  --k-selection-bg: rgba(217, 138, 99, 0.25);
+  /* Derived semi-transparent selection from --k-link (#8AB4F8) */
+  --k-selection-bg: rgba(138, 180, 248, 0.25);
 
   /* #81 tab bar */
   --k-tab-track-bg: var(--k-surface);
@@ -40,15 +41,16 @@
   :root:not([data-theme]) {
     color-scheme: dark;
 
-    --k-bg: #1c1a17;
-    --k-surface: #25221e;
-    --k-text: #e8e0d0;
-    --k-text-muted: #9c9384;
-    --k-accent: #93ae7c;
-    --k-link: #d98a63;
-    --k-divider: #3a362f;
+    --k-bg: #2b2d31;
+    --k-surface: #25272b;
+    --k-text: #dcdee1;
+    --k-text-muted: #a0a5ac;
+    --k-accent: #6d9fd6;
+    --k-link: #8ab4f8;
+    --k-divider: #3e4147;
+    --k-danger: #ff7b72;
 
-    --k-selection-bg: rgba(217, 138, 99, 0.25);
+    --k-selection-bg: rgba(138, 180, 248, 0.25);
 
     --k-tab-track-bg: var(--k-surface);
     --k-tab-track-border: color-mix(

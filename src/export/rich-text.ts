@@ -66,19 +66,19 @@ const TH_BASE_STYLE =
   "border:1px solid #d1d5db;padding:6px 10px;background-color:#f6f8fa;font-weight:600;";
 const TD_BASE_STYLE = "border:1px solid #d1d5db;padding:6px 10px;";
 const HR_STYLE = "border:0;border-top:1px solid #d1d5db;margin:1.2em 0;";
-const PLACEHOLDER_STYLE = "color:#6e6355;font-style:italic;";
-const ERROR_STYLE = "color:#a4552f;font-size:0.9em;";
+const PLACEHOLDER_STYLE = "color:#636c76;font-style:italic;";
+const ERROR_STYLE = "color:#cf222e;font-size:0.9em;";
 
 /** Inline token styles matching Kalamos Papyros print syntax colors. */
 const TOKEN_INLINE_STYLES: Record<string, string> = {
-  "k-tok-keyword": "color:#a4552f;font-weight:600;",
-  "k-tok-string": "color:#5e7a4a;",
-  "k-tok-comment": "color:#6e6355;font-style:italic;",
-  "k-tok-number": "color:#8a4b2d;",
-  "k-tok-function": "color:#50613f;",
-  "k-tok-type": "color:#82673b;",
-  "k-tok-operator": "color:#5f564b;",
-  "k-tok-property": "color:#4d3f35;",
+  "k-tok-keyword": "color:#cf222e;font-weight:600;",
+  "k-tok-string": "color:#0a3069;",
+  "k-tok-comment": "color:#636c76;font-style:italic;",
+  "k-tok-number": "color:#0550ae;",
+  "k-tok-function": "color:#8250df;",
+  "k-tok-type": "color:#953800;",
+  "k-tok-operator": "color:#4b535c;",
+  "k-tok-property": "color:#0550ae;",
 };
 
 function formatRichCodeToken(text: string, classes: string): string {

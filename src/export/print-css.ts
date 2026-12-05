@@ -13,20 +13,21 @@ export const PRINT_CSS = `/*
 }
 
 :root {
-  --k-text: #2b2622;
-  --k-text-muted: #6e6355;
-  --k-accent: #5e7a4a;
-  --k-link: #a4552f;
-  --k-divider: #d9cdb3;
-  --k-surface: #f7f3ea;
-  --k-syntax-keyword: #a4552f;
-  --k-syntax-string: #5e7a4a;
-  --k-syntax-comment: #6e6355;
-  --k-syntax-number: #8a4b2d;
-  --k-syntax-function: #50613f;
-  --k-syntax-type: #82673b;
-  --k-syntax-operator: #5f564b;
-  --k-syntax-property: #4d3f35;
+  --k-text: #333333;
+  --k-text-muted: #636c76;
+  --k-accent: #4183c4;
+  --k-link: #3572b0;
+  --k-divider: #e1e4e8;
+  --k-danger: #cf222e;
+  --k-surface: #f6f8fa;
+  --k-syntax-keyword: #cf222e;
+  --k-syntax-string: #0a3069;
+  --k-syntax-comment: #636c76;
+  --k-syntax-number: #0550ae;
+  --k-syntax-function: #8250df;
+  --k-syntax-type: #953800;
+  --k-syntax-operator: #4b535c;
+  --k-syntax-property: #0550ae;
 }
 
 html,
@@ -189,10 +190,10 @@ figure.k-diagram svg {
 
 .k-diagram-error {
   margin: -0.3em 0 0.8em;
-  color: var(--k-link);
+  color: var(--k-danger);
   font-size: 9pt;
 }
-.k-math-error { color: var(--k-link); }
+.k-math-error { color: var(--k-danger); }
 
 sup.k-fn-ref { font-size: 0.75em; line-height: 0; }
 sup.k-fn-ref a::before { content: "["; }

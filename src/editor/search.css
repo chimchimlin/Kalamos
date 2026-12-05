@@ -14,9 +14,9 @@
   padding: 6px 8px;
   width: min(var(--k-max-width, 720px), calc(100% - 32px));
   box-sizing: border-box;
-  background-color: var(--k-surface, #ede4cf);
-  color: var(--k-text, #2b2622);
-  border: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-surface, #f6f8fa);
+  color: var(--k-text, #333333);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 10px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
   font-family: var(--k-font-ui, inherit);
@@ -61,8 +61,8 @@
   min-width: 0;
   height: 28px;
   padding: 0 4px 0 8px;
-  background-color: var(--k-bg, #f5efe0);
-  border: 1px solid var(--k-divider, #d9cdb3);
+  background-color: var(--k-bg, #ffffff);
+  border: 1px solid var(--k-divider, #e1e4e8);
   border-radius: 6px;
   transition:
     border-color var(--k-transition-fast, 150ms ease-out),
@@ -70,15 +70,15 @@
 }
 
 .k-search-field:focus-within {
-  border-color: var(--k-accent, #5e7a4a);
+  border-color: var(--k-accent, #4183c4);
   box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--k-accent, #5e7a4a) 22%, transparent);
+    color-mix(in srgb, var(--k-accent, #4183c4) 22%, transparent);
 }
 
 .k-search-field[data-invalid="true"] {
-  border-color: var(--k-link, #a4552f);
+  border-color: var(--k-link, #3572b0);
   box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--k-link, #a4552f) 22%, transparent);
+    color-mix(in srgb, var(--k-link, #3572b0) 22%, transparent);
 }
 
 .k-search-input {
@@ -94,7 +94,7 @@
 }
 
 .k-search-input::placeholder {
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
 }
 
 .k-search-options {
@@ -113,7 +113,7 @@
   border: none;
   border-radius: 5px;
   background: transparent;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   font: inherit;
   cursor: pointer;
   transition:
@@ -142,31 +142,31 @@
 .k-search-text-btn {
   height: 28px;
   padding: 0 10px;
-  color: var(--k-text, #2b2622);
-  border: 1px solid var(--k-divider, #d9cdb3);
+  color: var(--k-text, #333333);
+  border: 1px solid var(--k-divider, #e1e4e8);
 }
 
 .k-search-opt:hover,
 .k-search-btn:hover,
 .k-search-text-btn:hover {
-  background-color: color-mix(in srgb, var(--k-text, #2b2622) 8%, transparent);
-  color: var(--k-text, #2b2622);
+  background-color: color-mix(in srgb, var(--k-text, #333333) 8%, transparent);
+  color: var(--k-text, #333333);
 }
 
 .k-search-opt:focus-visible,
 .k-search-btn:focus-visible,
 .k-search-text-btn:focus-visible {
-  outline: 2px solid var(--k-accent, #5e7a4a);
+  outline: 2px solid var(--k-accent, #4183c4);
   outline-offset: 1px;
 }
 
 .k-search-opt[aria-pressed="true"] {
   background-color: color-mix(
     in srgb,
-    var(--k-accent, #5e7a4a) 20%,
+    var(--k-accent, #4183c4) 20%,
     transparent
   );
-  color: var(--k-accent, #5e7a4a);
+  color: var(--k-accent, #4183c4);
 }
 
 .k-search-icon {
@@ -191,21 +191,21 @@
   min-width: 56px;
   padding: 0 4px;
   text-align: center;
-  color: var(--k-text-muted, #6e6355);
+  color: var(--k-text-muted, #636c76);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .k-search-count[data-state="none"],
 .k-search-count[data-state="invalid"] {
-  color: var(--k-link, #a4552f);
+  color: var(--k-link, #3572b0);
 }
 
 /* Match marks in the text (CodeMirror decorations from @codemirror/search). */
 .cm-editor .cm-scroller .cm-content .cm-searchMatch {
   background-color: var(
     --k-search-match-bg,
-    color-mix(in srgb, var(--k-accent, #5e7a4a) 24%, transparent)
+    color-mix(in srgb, var(--k-accent, #4183c4) 24%, transparent)
   );
   border-radius: 2px;
   outline: none;
@@ -214,40 +214,40 @@
 .cm-editor .cm-scroller .cm-content .cm-searchMatch.cm-searchMatch-selected {
   background-color: var(
     --k-search-current-bg,
-    color-mix(in srgb, var(--k-link, #a4552f) 42%, transparent)
+    color-mix(in srgb, var(--k-link, #3572b0) 42%, transparent)
   );
-  box-shadow: 0 0 0 1px var(--k-search-current-ring, var(--k-link, #a4552f));
+  box-shadow: 0 0 0 1px var(--k-search-current-ring, var(--k-link, #3572b0));
 }
 
 .cm-editor {
   --k-search-match-bg: color-mix(
     in srgb,
-    var(--k-accent, #5e7a4a) 24%,
+    var(--k-accent, #4183c4) 24%,
     transparent
   );
   --k-search-current-bg: color-mix(
     in srgb,
-    var(--k-link, #a4552f) 42%,
+    var(--k-link, #3572b0) 42%,
     transparent
   );
-  --k-search-current-ring: var(--k-link, #a4552f);
+  --k-search-current-ring: var(--k-link, #3572b0);
 }
 
 /* Hits inside table widgets (CSS Custom Highlight API). */
 ::highlight(k-search-match) {
   background-color: color-mix(
     in srgb,
-    var(--k-accent, #5e7a4a) 24%,
+    var(--k-accent, #4183c4) 24%,
     transparent
   );
 }
 
 ::highlight(k-search-current) {
-  background-color: color-mix(in srgb, var(--k-link, #a4552f) 42%, transparent);
+  background-color: color-mix(in srgb, var(--k-link, #3572b0) 42%, transparent);
 }
 
 /* The cell holding the current hit (also where ::highlight is unsupported). */
 .k-search-cell-current {
-  box-shadow: inset 0 0 0 1.5px var(--k-link, #a4552f);
+  box-shadow: inset 0 0 0 1.5px var(--k-link, #3572b0);
   transition: box-shadow var(--k-transition-fast, 150ms ease-out);
 }
