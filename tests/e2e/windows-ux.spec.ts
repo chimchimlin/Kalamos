@@ -240,13 +240,13 @@ test("#89 Windows shortcuts: headings, quote, code/math blocks, strike, outline,
     );
     expect(await getDoc(page)).toBe("~~Hello~~");
 
-    // Zoom via Ctrl+Shift+= / Ctrl+Shift+- / Ctrl+Shift+0.
-    await page.keyboard.press("Control+Shift+Equal");
+    // Zoom via Ctrl+= / Ctrl+- / Ctrl+Shift+0.
+    await page.keyboard.press("Control+Equal");
     expect(await runWithApp<number>(page, "return ipc.getMockZoom();")).toBe(
       1.1,
     );
-    await page.keyboard.press("Control+Shift+Minus");
-    await page.keyboard.press("Control+Shift+Minus");
+    await page.keyboard.press("Control+Minus");
+    await page.keyboard.press("Control+Minus");
     expect(await runWithApp<number>(page, "return ipc.getMockZoom();")).toBe(
       0.9,
     );

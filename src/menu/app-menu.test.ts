@@ -358,13 +358,12 @@ describe("#74 native menu → app handlers", () => {
     expect(app!.sidebar.isVisible()).toBe(true);
     expect(app!.sidebar.getTab()).toBe("outline");
 
-    // Zoom shortcuts: Ctrl+Shift+= / - / 0.
+    // Zoom shortcuts: Ctrl+= / Ctrl+- / Ctrl+Shift+0.
     window.dispatchEvent(
       new KeyboardEvent("keydown", {
-        key: "+",
+        key: "=",
         code: "Equal",
         ctrlKey: true,
-        shiftKey: true,
         cancelable: true,
       }),
     );
@@ -372,20 +371,18 @@ describe("#74 native menu → app handlers", () => {
     expect(getMockZoom()).toBe(1.1);
     window.dispatchEvent(
       new KeyboardEvent("keydown", {
-        key: "_",
+        key: "-",
         code: "Minus",
         ctrlKey: true,
-        shiftKey: true,
         cancelable: true,
       }),
     );
     expect(getMockZoom()).toBe(1);
     window.dispatchEvent(
       new KeyboardEvent("keydown", {
-        key: "+",
+        key: "=",
         code: "Equal",
         ctrlKey: true,
-        shiftKey: true,
         cancelable: true,
       }),
     );

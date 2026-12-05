@@ -455,13 +455,13 @@
         "type": "action",
         "id": "view.zoomIn",
         "labelKey": "menu.view.zoomIn",
-        "accel": "CmdOrCtrl+Shift+="
+        "accel": "CmdOrCtrl+="
       },
       {
         "type": "action",
         "id": "view.zoomOut",
         "labelKey": "menu.view.zoomOut",
-        "accel": "CmdOrCtrl+Shift+-"
+        "accel": "CmdOrCtrl+-"
       },
       { "type": "predefined", "item": "separator", "platforms": ["macos"] },
       {

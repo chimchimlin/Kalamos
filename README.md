@@ -111,7 +111,7 @@
 - **Native Menu Bar & Preferences**: Native application menu bar on both macOS and Windows, plus a Preferences window (`Cmd+,` / `Ctrl+,`) for general, editor, appearance, and image settings.
 - **Interface Language**: Follows your system language on first launch or when not set (Traditional Chinese when the OS language starts with `zh`, English otherwise). You can switch between Traditional Chinese and English anytime in **Preferences → General → Interface language** (**偏好設定 → 一般 → 介面語言**). Choose **Restart Now** to apply it to the app and its native menu, or **Later** to apply it the next time you launch Kalamos.
 - **Automatic Updates**: Checks for signed updates in the background shortly after launch (configurable in **Preferences → General**) or manually via **Kalamos > Check for Updates…** (macOS) / **Help > Check for Updates…** (Windows). Kalamos always asks before downloading, verifies cryptographic signatures, and prompts about unsaved documents before installing and restarting. *(Users on version `0.7.0` or earlier need to update manually once from GitHub Releases to enable in-app updates. Because macOS builds use ad-hoc signing, macOS Gatekeeper may ask you to re-authorize **Kalamos.app** after an update.)*
-- **Interface Zoom**: Hold `Ctrl` and scroll the mouse wheel to zoom in or out smoothly (on both macOS and Windows), sharing the same zoom level with **View > Zoom In / Zoom Out / Actual Size** (`Cmd+Shift+=` / `-` / `0` or `Ctrl+Shift+=` / `-` / `0`).
+- **Interface Zoom**: Hold `Ctrl` and scroll the mouse wheel to zoom in or out smoothly (on both macOS and Windows), sharing the same zoom level with **View > Zoom In / Zoom Out / Actual Size** (`Cmd+=` / `Cmd+-` / `Cmd+Shift+0` or `Ctrl+=` / `Ctrl+-` / `Ctrl+Shift+0`).
 - **Sidebar** (`NV-01`, `NV-02`): Toggle with `Cmd+Shift+L` / `Ctrl+Shift+L` and open folders with `Cmd+Shift+O` / `Ctrl+Shift+O`. Switch between **File Tree**, **File List** (with excerpts), **Outline** (`Cmd+Shift+1` / `Ctrl+Shift+1`), and **Folder Search**. Create, rename, and move files to Trash; watches external filesystem changes (compatible with iCloud Drive and Dropbox folders).
 - **Word Count** (`NV-03`): Live status-bar count of reader-visible words (CJK + Latin), grapheme characters, lines, and estimated reading time, with automatic selection stats when text is highlighted.
 - **Safe Saving & Crash Recovery**: Atomic temp-file + rename writes that check the disk first so external edits are not overwritten, 1-second debounced autosave for saved files, and 5-second crash-recovery snapshots for untitled drafts with a one-click restore banner on relaunch.
@@ -153,7 +153,7 @@
 | | Cycle Theme | `Ctrl+Cmd+T` | `Ctrl+Alt+Shift+T` |
 | | Ataraxia Focus Mode | `F8` | `F8` |
 | | Stichos Typewriter Mode | `F9` | `F9` |
-| | Zoom in / out / actual size | `Cmd+Shift+=` / `-` / `0` | `Ctrl+Shift+=` / `-` / `0` |
+| | Zoom in / out / actual size | `Cmd+=` / `Cmd+-` / `Cmd+Shift+0` | `Ctrl+=` / `Ctrl+-` / `Ctrl+Shift+0` |
 | | Zoom with mouse wheel | `Ctrl` + wheel | `Ctrl` + wheel |
 | **Edit** | Paste as plain text | `Cmd+Opt+Shift+V` | `Ctrl+Alt+Shift+V` |
 | **Formatting** | Heading 1–6 / Paragraph | `Cmd+1`–`6` / `Cmd+0` | `Ctrl+1`–`6` / `Ctrl+0` |

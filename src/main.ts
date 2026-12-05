@@ -2556,16 +2556,18 @@ export function createKalamosApp(
         setZoom(1);
         return;
       }
-      if (event.code === "Equal") {
-        event.preventDefault();
-        setZoom(nextZoomLevel(zoom, 1));
-        return;
-      }
-      if (event.code === "Minus") {
-        event.preventDefault();
-        setZoom(nextZoomLevel(zoom, -1));
-        return;
-      }
+    }
+    // Cmd/Ctrl+= and Cmd/Ctrl+-; Shift is also accepted because "+" needs
+    // Shift on most layouts, so people often press Cmd+Shift+= to zoom in.
+    if (!event.altKey && event.code === "Equal") {
+      event.preventDefault();
+      setZoom(nextZoomLevel(zoom, 1));
+      return;
+    }
+    if (!event.altKey && event.code === "Minus") {
+      event.preventDefault();
+      setZoom(nextZoomLevel(zoom, -1));
+      return;
     }
     if (
       preferences.isOpen() ||
