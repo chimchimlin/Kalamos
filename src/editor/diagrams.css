@@ -24,7 +24,11 @@
   cursor: default;
 }
 
+/* Mermaid's SVG is width="100%" capped by an inline natural max-width. As a
+   shrink-to-fit flex item the wrapper gave that 100% nothing to resolve
+   against, so every diagram fell back to 300px and its text shrank. */
 .k-diagram-svg {
+  width: 100%;
   max-width: 100%;
 }
 
